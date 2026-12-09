@@ -67,9 +67,9 @@ export default function Dosen() {
     if (isError) return <p className="text-center mt-10 text-red-500">Gagal mengambil data dosen dari server!</p>;
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-sm">
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold">Daftar Dosen</h2>
+        <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
+            <div className="flex flex-wrap gap-3 justify-between items-center mb-6">
+                <h2 className="text-xl sm:text-2xl font-bold">Daftar Dosen</h2>
                 <Button onClick={handleAdd} className="bg-green-600 hover:bg-green-700">+ Tambah Dosen</Button>
             </div>
             <DosenTable data={pagination.paginatedData} onEdit={handleEdit} onDelete={handleDelete} />

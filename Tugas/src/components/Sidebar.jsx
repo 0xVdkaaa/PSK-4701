@@ -3,13 +3,14 @@ import { showToast } from '../utils/toastHelper';
 import { getCurrentUser, hasPermission } from '../utils/permissions';
 import Button from './Button';
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose = () => {} }) {
     const navigate = useNavigate();
     // TUGAS 9 - Menu sidebar disesuaikan dengan permission user yang login
     const currentUser = getCurrentUser();
 
     const handleLogout = () => {
         localStorage.removeItem('user');
+        localStorage.removeItem('psk_token');
         showToast.success('Berhasil logout!');
         navigate('/');
     };
@@ -25,10 +26,20 @@ export default function Sidebar() {
     ];
 
     return (
-        <div className="w-64 bg-gray-900 text-white flex flex-col h-screen shadow-xl">
+        // HP: sidebar jadi drawer yang bisa dibuka/tutup (tombol hamburger
+        // di AdminLayout). Desktop (lg ke atas): sidebar tetap di tempat.
+        <div className={`fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-gray-900 text-white flex flex-col h-screen shadow-xl transition-transform duration-200 lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
             {/* Header Sidebar */}
-            <div className="p-6 flex items-center justify-center border-b border-gray-700">
+            <div className="p-6 flex items-center justify-between border-b border-gray-700">
                 <h2 className="text-2xl font-extrabold text-blue-400">Admin<span className="text-white">Panel</span></h2>
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Tutup menu"
+                    className="lg:hidden text-gray-300 hover:text-white text-2xl leading-none px-2"
+                >
+                    &times;
+                </button>
             </div>
 
             {/* Info user yang login + role-nya (Tugas 9) */}
@@ -50,6 +61,7 @@ export default function Sidebar() {
                         <Link
                             key={menu.to}
                             to={menu.to}
+                            onClick={onClose}
                             className="block py-3 px-4 rounded-lg transition duration-200 hover:bg-blue-600 hover:text-white font-medium"
                         >
                             {menu.label}

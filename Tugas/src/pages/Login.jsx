@@ -37,16 +37,16 @@ export default function Login() {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <Card className="p-8 w-96">
+            <Card className="p-6 sm:p-8 w-full max-w-md mx-4">
                 <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">Login</h2>
                 <Form onSubmit={handleLogin}>
                     <div className="mb-4">
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" name="email" type="email" placeholder="rizqy@mail.com" required />
+                        <Input id="email" name="email" type="email" placeholder="email" required />
                     </div>
                     <div className="mb-4">
                         <Label htmlFor="password">Password</Label>
-                        <Input id="password" name="password" type="password" placeholder="123" required />
+                        <Input id="password" name="password" type="password" placeholder="password" required />
                     </div>
                     <Button type="submit" className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">
                         Login

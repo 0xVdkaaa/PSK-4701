@@ -12,7 +12,7 @@ export default function MahasiswaDetail() {
     if (isError || !mahasiswa) return <p className="text-center mt-10 text-red-500">Data tidak ditemukan</p>;
 
     return (
-        <Card className="p-8 w-full max-w-2xl mx-auto mt-10 shadow-md">
+        <Card className="p-6 sm:p-8 w-full max-w-2xl mx-auto mt-6 sm:mt-10 shadow-md">
             <h2 className="text-3xl font-bold mb-6 text-blue-700 border-b pb-2">Detail Mahasiswa</h2>
             <div className="space-y-4 mb-8">
                 <div>

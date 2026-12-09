@@ -77,9 +77,9 @@ export default function User() {
     if (isError) return <p className="text-center mt-10 text-red-500">Gagal mengambil data user dari server!</p>;
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-sm">
-            <div className="flex justify-between items-center mb-2">
-                <h2 className="text-2xl font-bold">Manajemen User</h2>
+        <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
+            <div className="flex flex-wrap gap-3 justify-between items-center mb-2">
+                <h2 className="text-xl sm:text-2xl font-bold">Manajemen User</h2>
             </div>
             <p className="text-gray-500 text-sm mb-6">
                 Atur role dan hak akses (permission) setiap user yang terdaftar. Perubahan langsung tersimpan ke server dan menu di sidebar menyesuaikan permission user yang login.

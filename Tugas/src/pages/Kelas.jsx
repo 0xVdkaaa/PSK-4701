@@ -99,9 +99,9 @@ export default function Kelas() {
 
     return (
         <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-                <div className="flex justify-between items-center mb-2">
-                    <h2 className="text-2xl font-bold">Daftar Kelas</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
+                <div className="flex flex-wrap gap-3 justify-between items-center mb-2">
+                    <h2 className="text-xl sm:text-2xl font-bold">Daftar Kelas</h2>
                     <Button onClick={handleAdd} className="bg-teal-600 hover:bg-teal-700">+ Tambah Kelas</Button>
                 </div>
                 <p className="text-gray-500 text-sm mb-6">
@@ -132,7 +132,7 @@ export default function Kelas() {
             </div>
 
             {/* TUGAS 13 - Tabel rekap total SKS yang sudah diambil mahasiswa */}
-            <div className="bg-white p-6 rounded-lg shadow-sm">
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
                 <h3 className="text-xl font-bold mb-2">Rekap SKS Mahasiswa</h3>
                 <p className="text-gray-500 text-sm mb-4">
                     Total SKS yang sudah diambil setiap mahasiswa dari seluruh kelas yang diikutinya (maksimal {MAKS_SKS_MAHASISWA} SKS).

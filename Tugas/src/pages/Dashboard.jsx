@@ -33,8 +33,8 @@ export default function Dashboard() {
 
     return (
         <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <h2 className="text-2xl font-bold mb-4">Dashboard Admin</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm border">
+                <h2 className="text-xl sm:text-2xl font-bold mb-4">Dashboard Admin</h2>
                 <p className="text-gray-600">Selamat datang di panel kontrol! Silakan pilih menu di samping.</p>
 
                 {currentUser && (
@@ -71,16 +71,16 @@ export default function Dashboard() {
             {/* TUGAS 12 - Kartu ringkasan jumlah data */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {stats.map((s) => (
-                    <div key={s.label} className={`${s.color} text-white rounded-lg p-4 shadow-sm`}>
-                        <p className="text-sm opacity-90">{s.label}</p>
-                        <p className="text-3xl font-bold">{s.value}</p>
+                    <div key={s.label} className={`${s.color} text-white rounded-lg p-3 sm:p-4 shadow-sm`}>
+                        <p className="text-xs sm:text-sm opacity-90">{s.label}</p>
+                        <p className="text-2xl sm:text-3xl font-bold">{s.value}</p>
                     </div>
                 ))}
             </div>
 
             {/* TUGAS 12 - Minimal 3 chart dari data API: bar, pie, dan area */}
-            <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <h3 className="text-xl font-bold mb-4">Statistik Akademik</h3>
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm border">
+                <h3 className="text-lg sm:text-xl font-bold mb-4">Statistik Akademik</h3>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <ChartMahasiswaPerKelas kelas={kelas} matkulList={matkul} />
                     <ChartStatusMahasiswa mahasiswa={mahasiswa} />

@@ -38,7 +38,7 @@ export default function Register() {
     };
 
     return (
-        <Card className="p-8 w-96 mx-auto mt-20 shadow-xl">
+        <Card className="p-6 sm:p-8 w-full max-w-md mx-auto mt-10 sm:mt-20 shadow-xl">
             <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">Register</h2>
             <Form onSubmit={handleRegister}>
                 <div className="mb-4">
